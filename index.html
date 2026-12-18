@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sparky — Animated AI Study Buddy for School Students</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle animated background shapes -->
+  <div class="bg-doodles" aria-hidden="true">
+    <span class="doodle d1">+</span>
+    <span class="doodle d2">★</span>
+    <span class="doodle d3">π</span>
+    <span class="doodle d4">⚛</span>
+    <span class="doodle d5">✎</span>
+    <span class="doodle d6">÷</span>
+    <span class="doodle d7">✦</span>
+    <span class="doodle d8">△</span>
+  </div>
+
+  <!-- Celebration confetti canvas -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <!-- Mobile top bar -->
+    <header class="mobile-header">
+      <button id="menu-toggle" class="icon-btn" aria-label="Open study menu" title="Menu">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+      <div class="mobile-brand">
+        <span class="brand-dot"></span>
+        <span>Sparky AI</span>
+      </div>
+      <button id="mobile-theme-btn" class="icon-btn" aria-label="Toggle theme" title="Toggle Light/Dark Theme">
+        <span class="theme-icon">🌙</span>
+      </button>
+    </header>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Study Controls">
+      <div class="sidebar-top">
+        <div class="brand">
+          <div class="brand-badge">🤖</div>
+          <div>
+            <h1>Sparky AI</h1>
+            <p class="brand-sub">School Study Buddy</p>
+          </div>
+        </div>
+        <button id="close-sidebar" class="icon-btn mobile-only" aria-label="Close menu">✕</button>
+      </div>
+
+      <!-- Animated Mascot Stage -->
+      <section class="mascot-card" aria-label="Animated AI Mascot">
+        <div class="mascot-stage" id="mascot-stage" data-mood="idle" title="Click Sparky for a study boost!">
+          <!-- Thinking orbit rings -->
+          <div class="think-orbit" aria-hidden="true">
+            <span class="orbit-dot od1">✦</span>
+            <span class="orbit-dot od2">?</span>
+            <span class="orbit-dot od3">★</span>
+          </div>
+
+          <svg id="sparky-svg" viewBox="0 0 220 220" class="sparky-svg" role="img" aria-label="Sparky the animated study robot">
+            <defs>
+              <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#6366f1" />
+                <stop offset="100%" stop-color="#3b82f6" />
+              </linearGradient>
+              <linearGradient id="bellyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#e0e7ff" />
+                <stop offset="100%" stop-color="#c7d2fe" />
+              </linearGradient>
+              <linearGradient id="visorGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#0f172a" />
+                <stop offset="100%" stop-color="#1e293b" />
+              </linearGradient>
+              <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="4" result="blur" />
+                <feComposite in="SourceGraphic" in2="blur" operator="over" />
+              </filter>
+            </defs>
+
+            <!-- Ground shadow -->
+            <ellipse class="mascot-shadow" cx="110" cy="202" rx="46" ry="8" fill="rgba(15, 23, 42, 0.14)" />
+
+            <g class="mascot-float">
+              <!-- Antenna -->
+              <g class="mascot-antenna">
+                <line x1="110" y1="42" x2="110" y2="20" stroke="#6366f1" stroke-width="5" stroke-linecap="round" />
+                <circle class="antenna-bulb" cx="110" cy="16" r="8" fill="#fbbf24" filter="url(#softGlow)" />
+              </g>
+
+              <!-- Graduation Cap / Sparkle crest -->
+              <g class="mascot-cap">
+                <polygon points="110,27 144,38 110,49 76,38" fill="#1e293b" stroke="#fbbf24" stroke-width="1.5" />
+                <path d="M138 40 L145 55" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round" />
+                <circle cx="145" cy="57" r="3" fill="#fbbf24" />
+              </g>
+
+              <!-- Left & Right Ears / Headphones -->
+              <rect x="38" y="82" width="16" height="36" rx="8" fill="#f59e0b" />
+              <rect x="166" y="82" width="16" height="36" rx="8" fill="#f59e0b" />
+
+              <!-- Left & Right Arms -->
+              <g class="arm-left">
+                <rect x="34" y="132" width="22" height="44" rx="11" fill="url(#bodyGrad)" />
+                <circle cx="45" cy="176" r="9" fill="#fbbf24" />
+              </g>
+              <g class="arm-right">
+                <rect x="164" y="132" width="22" height="44" rx="11" fill="url(#bodyGrad)" />
+                <circle cx="175" cy="176" r="9" fill="#fbbf24" />
+              </g>
+
+              <!-- Torso -->
+              <rect x="64" y="128" width="92" height="60" rx="26" fill="url(#bodyGrad)" />
+              <rect x="80" y="140" width="60" height="36" rx="14" fill="url(#bellyGrad)" />
+              <!-- Chest badge heart/star -->
+              <path class="chest-core" d="M110 148 L113.5 155 L121 156 L115.5 161 L117 168.5 L110 165 L103 168.5 L104.5 161 L99 156 L106.5 155 Z" fill="#6366f1" />
+
+              <!-- Head -->
+              <rect x="50" y="44" width="120" height="90" rx="34" fill="url(#bodyGrad)" />
+              <!-- Face Visor -->
+              <rect x="62" y="56" width="96" height="66" rx="22" fill="url(#visorGrad)" />
+
+              <!-- Cheeks -->
+              <ellipse class="cheek left" cx="76" cy="100" rx="7" ry="4" fill="#fb7185" opacity="0.55" />
+              <ellipse class="cheek right" cx="144" cy="100" rx="7" ry="4" fill="#fb7185" opacity="0.55" />
+
+              <!-- Eyes (normal + pupils) -->
+              <g class="eyes-open">
+                <g class="eye-group left">
+                  <circle cx="88" cy="84" r="12" fill="#38bdf8" opacity="0.22" />
+                  <circle cx="88" cy="84" r="9" fill="#38bdf8" />
+                  <circle class="pupil" id="pupil-left" cx="88" cy="84" r="4.2" fill="#0f172a" />
+                  <circle cx="91" cy="81" r="2.2" fill="#ffffff" />
+                </g>
+                <g class="eye-group right">
+                  <circle cx="132" cy="84" r="12" fill="#38bdf8" opacity="0.22" />
+                  <circle cx="132" cy="84" r="9" fill="#38bdf8" />
+                  <circle class="pupil" id="pupil-right" cx="132" cy="84" r="4.2" fill="#0f172a" />
+                  <circle cx="135" cy="81" r="2.2" fill="#ffffff" />
+                </g>
+              </g>
+
+              <!-- Happy / Celebrating Arc Eyes (shown in celebrate mood) -->
+              <g class="eyes-happy">
+                <path d="M78 86 Q88 74 98 86" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" />
+                <path d="M122 86 Q132 74 142 86" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" />
+              </g>
+
+              <!-- Mouth expressions -->
+              <path class="mouth-idle" d="M97 104 Q110 113 123 104" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round" />
+              <path class="mouth-think" d="M101 106 L119 106" fill="none" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round" />
+              <g class="mouth-speak">
+                <rect x="96" y="102" width="4" height="8" rx="2" fill="#38bdf8" class="bar b1" />
+                <rect x="103" y="99" width="4" height="14" rx="2" fill="#38bdf8" class="bar b2" />
+                <rect x="110" y="101" width="4" height="10" rx="2" fill="#38bdf8" class="bar b3" />
+                <rect x="117" y="99" width="4" height="14" rx="2" fill="#38bdf8" class="bar b4" />
+                <rect x="124" y="102" width="4" height="8" rx="2" fill="#38bdf8" class="bar b5" />
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <div class="mascot-status-pill" id="mascot-status">
+          <span class="status-dot"></span>
+          <span id="mascot-status-text">Ready to help you learn!</span>
+        </div>
+      </section>
+
+      <!-- Student Progress Stats -->
+      <section class="stats-grid" aria-label="Study Progress">
+        <div class="stat-box">
+          <span class="stat-label">Study XP</span>
+          <strong class="stat-val" id="xp-count">0</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Streak</span>
+          <strong class="stat-val"><span id="streak-count">1</span> 🔥</strong>
+        </div>
+      </section>
+
+      <!-- Grade Level -->
+      <div class="control-group">
+        <label for="grade-select">Grade Level</label>
+        <select id="grade-select" class="select-input">
+          <option value="elementary">Elementary (Grades 1–5)</option>
+          <option value="middle" selected>Middle School (Grades 6–8)</option>
+          <option value="high">High School (Grades 9–12)</option>
+        </select>
+      </div>
+
+      <!-- Subjects -->
+      <div class="control-group">
+        <span class="control-label">Subject Focus</span>
+        <div class="subject-list" id="subject-list">
+          <button class="subject-btn active" data-subject="all">✨ All Subjects</button>
+          <button class="subject-btn" data-subject="math">📐 Math</button>
+          <button class="subject-btn" data-subject="science">🔬 Science</button>
+          <button class="subject-btn" data-subject="english">📖 English</button>
+          <button class="subject-btn" data-subject="history">🌍 History</button>
+          <button class="subject-btn" data-subject="coding">💻 Coding</button>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="sidebar-actions">
+        <button id="quiz-btn" class="action-btn primary">🎯 Start Quick Quiz</button>
+        <button id="new-chat-btn" class="action-btn">🧹 New Chat</button>
+        <button id="export-btn" class="action-btn">📝 Save Study Notes</button>
+        <button id="settings-btn" class="action-btn">⚙️ Settings & AI Key</button>
+      </div>
+    </aside>
+
+    <!-- Main Chat Area -->
+    <main class="chat-main">
+      <!-- Desktop top bar -->
+      <header class="chat-header">
+        <div class="header-left">
+          <h2 id="active-subject-title">✨ All Subjects Tutor</h2>
+          <span class="grade-badge" id="grade-badge">Middle School</span>
+        </div>
+        <div class="header-right">
+          <label class="toggle-chip" title="Sparky only gives hints first instead of full answers">
+            <input type="checkbox" id="hint-mode-toggle" />
+            <span>💡 Hint Mode</span>
+          </label>
+          <button id="voice-toggle" class="chip-btn" aria-pressed="false" title="Toggle Read-Aloud">
+            🔇 Voice Off
+          </button>
+          <button id="theme-toggle" class="icon-btn desktop-only" aria-label="Toggle theme" title="Toggle Light/Dark Theme">
+            <span class="theme-icon">🌙</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Messages Feed -->
+      <section id="chat-messages" class="chat-messages" aria-live="polite" aria-label="Chat conversation">
+        <!-- Populated dynamically -->
+      </section>
+
+      <!-- Quick Prompt Suggestions -->
+      <div class="prompt-chips" id="prompt-chips" aria-label="Suggested questions">
+        <button class="prompt-chip" data-prompt="Solve 2x + 5 = 15 step by step">Solve 2x + 5 = 15</button>
+        <button class="prompt-chip" data-prompt="Explain photosynthesis in simple words">Explain photosynthesis</button>
+        <button class="prompt-chip" data-prompt="Quiz me!">Quiz me!</button>
+        <button class="prompt-chip" data-prompt="Give me 5 tips to study better for exams">Study tips</button>
+        <button class="prompt-chip" data-prompt="How do loops work in Python?">Python loops</button>
+      </div>
+
+      <!-- Message Composer -->
+      <form id="chat-form" class="composer" autocomplete="off">
+        <button type="button" id="mic-btn" class="icon-btn mic-btn" aria-label="Speak your question" title="Voice input (if supported)">
+          🎙️
+        </button>
+        <textarea
+          id="user-input"
+          rows="1"
+          placeholder="Ask Sparky about homework, formulas, essays, or type 'quiz me'..."
+          aria-label="Ask a school question"
+        ></textarea>
+        <button type="submit" id="send-btn" class="send-btn" aria-label="Send message">
+          <span>Send</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </form>
+    </main>
+  </div>
+
+  <!-- Settings / Optional Live Gemini API Modal -->
+  <div id="settings-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="settings-title">⚙️ Sparky Settings</h3>
+        <button id="close-modal" class="icon-btn" aria-label="Close settings">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-info">
+          Sparky works <strong>100% offline</strong> out of the box with a built-in school tutor, math solver, and quiz engine!
+          Optionally, you can add a Google Gemini API key below to unlock live AI responses for any open-ended topic.
+        </p>
+        <div class="control-group">
+          <label for="api-key-input">Optional Gemini API Key (saved locally in your browser)</label>
+          <input type="password" id="api-key-input" class="text-input" placeholder="AIza..." />
+        </div>
+        <div class="control-group">
+          <label for="student-name-input">Your First Name / Nickname</label>
+          <input type="text" id="student-name-input" class="text-input" placeholder="Student" maxlength="24" />
+        </div>
+        <div class="modal-footer">
+          <button id="reset-stats-btn" class="action-btn danger">Reset XP & Chat</button>
+          <button id="save-settings-btn" class="action-btn primary">Save Settings</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="tutor-engine.js"></script>
+  <script src="mascot.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
